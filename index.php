@@ -380,17 +380,6 @@ if ($result) {
         </div>
       </div>
 
-      <div id="payPanelEwallet" class="hidden p-3.5 rounded-2xl bg-[#FDEFD9]/50 border border-[#F9C5D1] flex items-center gap-3.5">
-        <div class="w-16 h-16 rounded-xl bg-white border-2 border-[#F47A8A] flex flex-col items-center justify-center shrink-0 text-[10px] font-extrabold text-[#52301C] text-center leading-tight">
-          <span>DUITNOW</span>
-          <span class="text-[#F47A8A]">QR PAY</span>
-        </div>
-        <div class="text-xs text-[#8D5B4C]">
-          <p class="font-bold text-[#52301C]">Cookies &amp; Crumbs Bakery HQ</p>
-          <p>Scan via TNG eWallet, MAE, or any banking app, then click Confirm below.</p>
-        </div>
-      </div>
-
       <div id="payPanelCOD" class="hidden p-3.5 rounded-2xl bg-[#FDEFD9]/50 border border-[#F9C5D1] text-xs text-[#8D5B4C]">
         💵 Please prepare exact cash upon rider arrival. Available within Klang Valley.
       </div>
