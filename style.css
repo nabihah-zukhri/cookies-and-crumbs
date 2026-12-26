@@ -1,0 +1,78 @@
+:root {
+  --bakery-cream: #FDEFD9;
+  --bakery-blush: #F9C5D1;
+  --bakery-pink: #F47A8A;
+  --bakery-cocoa: #52301C;
+  --bakery-caramel: #8D5B4C;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFF9F5;
+  color: var(--bakery-cocoa);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-serif-brand {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* Custom Scrollbar for Cart Drawer */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bakery-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bakery-pink);
+  border-radius: 9999px;
+}
+
+/* Cookie Card Hover Elevation */
+.cookie-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.cookie-card:hover {
+  transform: translateY(-4px);
+}
+
+@media print {
+  /* Hide everything on the page by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Make only the receipt modal and its text visible */
+  #receiptModal,
+  #receiptModal * {
+    visibility: visible;
+  }
+
+  /* Position the receipt neatly at the top of 1 single page */
+  #receiptModal {
+    position: fixed;
+    inset: 0;
+    background: #ffffff !important;
+    padding: 0;
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  #receiptModal > div {
+    box-shadow: none !important;
+    border: 2px solid #52301C !important;
+    width: 100%;
+    max-width: 480px;
+    margin-top: 20px;
+  }
+
+  /* Hide the "Print Receipt" and "Done" buttons on the paper printout */
+  #receiptModal button {
+    display: none !important;
+  }
+}
