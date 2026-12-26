@@ -1,10 +1,17 @@
 <?php
-$host = "localhost";
-$user = "root";
-$pass = ""; // Default XAMPP password is empty
-$dbname = "cookies_and_crumbs_db";
+$host = "9kia-c.h.filess.io";
+$user = "cookies_and_crumbs_db_08a5e0219c";
+$pass = "ac64978f0476759bb22f5e1cd3146051bdaa4299";
+$dbname = "cookies_and_crumbs_db_08a5e0219c";
+$port = "3307";
 
-$conn = new mysqli($host, $user, $pass, $dbname);
+$conn = new mysqli(
+    "9kia-c.h.filess.io",           // Host
+    "cookies_and_crumbs_db_08a5e0219c", // Username
+    "ac64978f0476759bb22f5e1cd3146051bdaa4299",           // Password from Credentials tab
+    "cookies_and_crumbs_db_08a5e0219c", // Database name
+    3307                            // Port
+);
 
 if ($conn->connect_error) {
     die("Database connection failed: " . $conn->connect_error);
