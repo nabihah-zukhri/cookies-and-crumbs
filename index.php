@@ -245,8 +245,8 @@ if ($result) {
           Born from a love for thick, chewy New York-style cookies and playful pink aesthetic packaging, <strong>Cookies &amp; Crumbs</strong> bakes every batch fresh to order using premium halal-certified ingredients.
         </p>
         <div class="flex flex-wrap gap-3 pt-2 text-xs font-bold">
-          <a href="https://www.instagram.com/c00kiescrumbswithl0ve?fqnt=MTRnYjByM2Y4dHAwMA==" class="px-4 py-2 rounded-full bg-[#F9C5D1]/50 text-[#52301C] hover:bg-[#F47A8A] hover:text-white transition">📸 Instagram</a>
-          <a href="https://www.tiktok.com/@cookiescrumbs01?_r=1&_t=ZS-9CYRBTkE6OF" class="px-4 py-2 rounded-full bg-[#F9C5D1]/50 text-[#52301C] hover:bg-[#F47A8A] hover:text-white transition">🎵 TikTok</a>
+          <a href="https://instagram.com" target="_blank" class="px-4 py-2 rounded-full bg-[#F9C5D1]/50 text-[#52301C] hover:bg-[#F47A8A] hover:text-white transition">📸 Instagram</a>
+          <a href="https://tiktok.com" target="_blank" class="px-4 py-2 rounded-full bg-[#F9C5D1]/50 text-[#52301C] hover:bg-[#F47A8A] hover:text-white transition">🎵 TikTok</a>
           <a href="mailto:cookiescrumbs.hq@gmail.com" class="px-4 py-2 rounded-full bg-[#52301C] text-[#FDEFD9] hover:bg-[#F47A8A] transition">✉️ Email Us</a>
         </div>
       </div>
@@ -377,6 +377,18 @@ if ($result) {
         <div class="grid grid-cols-2 gap-2.5">
           <input type="text" id="cardExpiry" maxlength="5" placeholder="MM/YY" class="w-full px-3.5 py-2 rounded-xl border border-[#F9C5D1] bg-white text-xs">
           <input type="password" id="cardCvv" maxlength="3" placeholder="CVV" class="w-full px-3.5 py-2 rounded-xl border border-[#F9C5D1] bg-white text-xs">
+        </div>
+      </div>
+
+      <div id="payPanelEwallet" class="hidden p-4 rounded-2xl bg-[#FDEFD9]/50 border border-[#F9C5D1] flex flex-col sm:flex-row items-center gap-4">
+        <div class="w-32 h-32 p-1.5 rounded-xl bg-white border-2 border-[#F47A8A] flex items-center justify-center shrink-0 shadow-xs">
+          <!-- Replace src with your real DuitNow QR image (e.g. duitnow-qr.png) -->
+          <img src="duitnow-qr.jpg" alt="DuitNow QR Code" class="w-full h-full object-contain">
+        </div>
+        <div class="text-xs text-[#8D5B4C] text-center sm:text-left space-y-1">
+          <span class="inline-block px-2 py-0.5 rounded-full bg-[#F47A8A] text-white text-[10px] font-bold uppercase">DuitNow QR Pay</span>
+          <p class="font-bold text-sm text-[#52301C]">Cookies &amp; Crumbs Bakery HQ</p>
+          <p>Scan via TNG eWallet, MAE, or any banking app, then click <strong>Confirm &amp; Pay Now</strong> below.</p>
         </div>
       </div>
 
