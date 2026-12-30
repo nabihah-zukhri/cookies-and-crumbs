@@ -546,5 +546,88 @@ if ($result) {
   const IS_LOGGED_IN = <?= isset($_SESSION['user_name']) ? 'true' : 'false' ?>;
 </script>
 <script src="app.js"></script>
+
+    <!-- Floating WhatsApp Live Chat Widget -->
+<div id="liveChatWidget" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 font-sans">
+  
+  <!-- Chat Popup Box (hidden by default) -->
+  <div id="chatBox" class="hidden w-72 sm:w-80 bg-white rounded-3xl border-2 border-[#F9C5D1] shadow-2xl overflow-hidden transition-all">
+    <!-- Header -->
+    <div class="bg-[#52301C] text-[#FDEFD9] px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+        </span>
+        <div>
+          <p class="text-sm font-bold leading-tight">Cookies &amp; Crumbs Support</p>
+          <p class="text-[10px] text-[#F9C5D1]">Typically replies within minutes</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleLiveChat()" class="text-[#FDEFD9] hover:text-[#F47A8A] text-lg font-bold leading-none px-1" aria-label="Close chat">
+        &times;
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="p-4 bg-[#FFF9F5] space-y-3">
+      <div class="bg-white border border-[#F9C5D1] rounded-2xl rounded-tl-none p-3 text-xs text-[#52301C] shadow-xs">
+        Hi there! Need help with a cookie order, allergens, or custom Sanrio box? Pick a quick topic or type your message below.
+      </div>
+
+      <!-- Quick Questions -->
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="sendWhatsApp('Hi Cookies & Crumbs! I want to ask about custom Sanrio/Kunafa cookie orders.')" class="text-[11px] px-2.5 py-1 rounded-full border border-[#F9C5D1] bg-white text-[#52301C] hover:bg-[#F9C5D1]/40 transition">
+          Custom Order
+        </button>
+        <button type="button" onclick="sendWhatsApp('Hi! I would like to check delivery coverage and halal status.')" class="text-[11px] px-2.5 py-1 rounded-full border border-[#F9C5D1] bg-white text-[#52301C] hover:bg-[#F9C5D1]/40 transition">
+          Delivery &amp; Halal
+        </button>
+        <button type="button" onclick="sendWhatsApp('Hi! I would like to check the status of my order.')" class="text-[11px] px-2.5 py-1 rounded-full border border-[#F9C5D1] bg-white text-[#52301C] hover:bg-[#F9C5D1]/40 transition">
+          Order Status
+        </button>
+      </div>
+
+      <!-- Custom Message Input -->
+      <form onsubmit="handleChatSubmit(event)" class="flex gap-2 pt-1">
+        <input id="chatInput" type="text" placeholder="Type a message..." class="flex-1 px-3 py-2 rounded-full border border-[#F9C5D1] bg-white text-xs text-[#52301C] focus:outline-none focus:border-[#F47A8A]">
+        <button type="submit" class="px-3.5 py-2 rounded-full bg-[#F47A8A] text-white hover:bg-[#e06374] text-xs font-bold transition">
+          Send
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Toggle Button -->
+  <button type="button" onclick="toggleLiveChat()" class="flex items-center gap-2 px-4 py-3 rounded-full bg-[#52301C] text-[#FDEFD9] hover:bg-[#F47A8A] shadow-xl border-2 border-[#F9C5D1] transition transform hover:scale-105">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+    </svg>
+    <span class="text-xs font-bold">Chat with Us</span>
+  </button>
+</div>
+
+<script>
+  const WHATSAPP_NUMBER = '601131439834'; // Replace with your number (no +, spaces, or dashes)
+
+  function toggleLiveChat() {
+    const box = document.getElementById('chatBox');
+    box.classList.toggle('hidden');
+  }
+
+  function sendWhatsApp(message) {
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  function handleChatSubmit(event) {
+    event.preventDefault();
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+    sendWhatsApp(msg);
+    input.value = '';
+  }
+</script>
 </body>
 </html>
