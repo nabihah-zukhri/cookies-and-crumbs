@@ -1,9 +1,9 @@
-let cart = JSON.parse(localStorage.getItem('cc_cart')) || [];
+
+let cart = [];
 let discountRate = 0;
 let toastTimer = null;
 
 function saveCart() {
-  localStorage.setItem('cc_cart', JSON.stringify(cart));
   renderCart();
 }
 
@@ -194,6 +194,16 @@ function togglePaymentDetails() {
 }
 
 function openCheckout() {
+  if (typeof IS_LOGGED_IN === 'undefined' || !IS_LOGGED_IN) {
+    toggleCart();
+    openModal('authModal');
+    switchAuthTab('login');
+
+    const banner = document.getElementById('authCheckoutBanner');
+    if (banner) banner.classList.remove('hidden');
+    return;
+  }
+
   const { selected, finalTotal } = calculateSelectedTotals();
   if (selected.length === 0) {
     alert('Please tick at least one cookie in your cart before checking out.');
@@ -248,6 +258,12 @@ async function submitOrder(e) {
     btn.disabled = true;
     btn.textContent = 'Redirecting to ToyyibPay...';
 
+    cart = [];
+    localStorage.removeItem('cc_cart');
+    renderCart();
+    document.getElementById('toyyibPayForm').submit();
+    return;
+      
     document.getElementById('toyyibPayForm').submit();
     return; // Stops the rest of submitOrder so it redirects
   } else if (paymentMethod === 'Credit / Debit Card') {
@@ -331,6 +347,11 @@ function openModal(id) {
 function closeModal(id) {
   const modal = document.getElementById(id);
   if (modal) modal.classList.add('hidden');
+
+  if (id === 'authModal') {
+    const banner = document.getElementById('authCheckoutBanner');
+    if (banner) banner.classList.add('hidden');
+  }
 }
 
 function switchAuthTab(tab) {
@@ -361,13 +382,15 @@ async function handleLogin(e) {
   const data = await res.json();
 
   if (data.success) {
-    closeModal('authModal');
-    if (data.role === 'admin') {
-      window.location.href = 'admin.php';
-    } else {
-      location.reload();
-    }
-  } else {
+  localStorage.removeItem('cc_cart');
+  closeModal('authModal');
+      if (data.role === 'admin') {
+        window.location.href = 'admin.php';
+      } else {
+        location.reload();
+      }
+  }
+  else {
     alert(data.message);
   }
 }
@@ -381,9 +404,10 @@ async function handleRegister(e) {
   const data = await res.json();
   alert(data.message);
   if (data.success) {
-    closeModal('authModal');
-    location.reload();
-  }
+      localStorage.removeItem('cc_cart');
+      closeModal('authModal');
+      location.reload();
+    }
 }
 
 function filterCookies() {
