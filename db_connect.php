@@ -1,4 +1,6 @@
 <?php
+date_default_timezone_set('Asia/Kuala_Lumpur');
+
 $host = "9kia-c.h.filess.io";
 $user = "cookies_and_crumbs_db_08a5e0219c";
 $pass = "ac64978f0476759bb22f5e1cd3146051bdaa4299";
