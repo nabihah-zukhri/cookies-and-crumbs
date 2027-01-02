@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <span class="text-xl shrink-0">📞</span>
             <div>
               <h3 class="font-bold text-[#52301C]">Phone</h3>
-              <p class="text-[#8D5B4C]">+60 12-345 6789</p>
+              <p class="text-[#8D5B4C]">+60 11-3143 9834</p>
             </div>
           </div>
 
