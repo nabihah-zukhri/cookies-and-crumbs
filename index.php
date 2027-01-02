@@ -322,6 +322,12 @@ if ($result) {
         <span id="cartTotal" class="text-lg text-[#F47A8A]">RM 0.00</span>
       </div>
 
+        <?php if (!isset($_SESSION['user_name'])): ?>
+          <p class="text-[11px] text-center text-[#8D5B4C] bg-[#FDEFD9]/60 rounded-xl py-1.5 px-3 border border-[#F9C5D1]/70">
+            🔒 Sign in or create an account required to check out.
+          </p>
+        <?php endif; ?>
+        
       <button type="button" onclick="openCheckout()" class="w-full py-3 rounded-full bg-[#F47A8A] text-white font-bold text-sm hover:bg-[#e06374] shadow-md transition">
         Proceed to Checkout →
       </button>
@@ -513,6 +519,11 @@ if ($result) {
       <button type="button" onclick="closeModal('authModal')" class="w-8 h-8 rounded-full bg-[#FDEFD9] text-[#52301C] font-bold hover:bg-[#F47A8A] hover:text-white transition">✕</button>
     </div>
 
+      <div id="authCheckoutBanner" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold flex items-center gap-2">
+          <span class="text-base">🔒</span>
+          <span>Please sign in or create an account to complete your cookie order and proceed to payment.</span>
+        </div>
+      
     <!-- Login Form -->
     <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3">
       <h3 class="font-serif-brand text-xl font-bold text-[#52301C]">Welcome Back!</h3>
