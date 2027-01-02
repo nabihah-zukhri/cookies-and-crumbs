@@ -330,7 +330,7 @@ if ($result) {
   </div>
 </div>
 
-  <!-- Interactive Multi-Method Payment Modal -->
+ <!-- Interactive Multi-Method Payment Modal -->
 <div id="checkoutModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
   <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-2 border-[#F9C5D1] shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center border-b border-[#F9C5D1]/60 pb-3">
@@ -340,6 +340,14 @@ if ($result) {
       </div>
       <button type="button" onclick="closeModal('checkoutModal')" class="w-8 h-8 rounded-full bg-[#FDEFD9] text-[#52301C] font-bold hover:bg-[#F47A8A] hover:text-white transition">✕</button>
     </div>
+
+      <form id="toyyibPayForm" method="POST" action="create_bill.php" class="hidden">
+          <input type="hidden" name="order_id" id="tp_order_id">
+          <input type="hidden" name="name" id="tp_name">
+          <input type="hidden" name="email" id="tp_email">
+          <input type="hidden" name="phone" id="tp_phone" value="0123456789">
+          <input type="hidden" name="amount" id="tp_amount">
+        </form>
 
     <!-- Order Item Summary Preview -->
     <div id="checkoutSummaryList" class="p-3 rounded-2xl bg-[#FFF9F5] border border-[#F9C5D1]/70 space-y-1.5 text-xs text-[#52301C] max-h-28 overflow-y-auto"></div>
