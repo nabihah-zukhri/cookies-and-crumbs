@@ -72,6 +72,10 @@ if ($action === 'checkout') {
 
     $stmt = $conn->prepare("INSERT INTO orders (customer_name, customer_email, delivery_address, total_amount, payment_method, order_date) VALUES (?, ?, ?, ?, ?, ?)");
     $stmt->bind_param("sssdss", $name, $email, $address, $total, $payment, $order_date);
+    if (!$stmt->execute()) {
+        echo json_encode(['success' => false, 'message' => 'DB Error: ' . $stmt->error]);
+        exit;
+    }
     $stmt->execute();
     $order_id = $stmt->insert_id;
 
