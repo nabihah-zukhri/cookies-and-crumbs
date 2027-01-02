@@ -52,6 +52,7 @@ if ($result) {
     <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#52301C] whitespace-nowrap">
       <a href="#menu" class="hover:text-[#F47A8A] transition">Cookie Menu</a>
       <a href="#story" class="hover:text-[#F47A8A] transition">Our Story</a>
+      <a href="about.php">About Us</a>
     </nav>
 
     <!-- 3. Right: User Auth, Cart & Admin Buttons (Outside <a>!) -->
