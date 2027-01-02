@@ -240,7 +240,7 @@ async function submitOrder(e) {
 
   let paymentMethod = document.getElementById('paymentMethod').value;
 
-  if (paymentMethod === 'FPX Online Banking') {
+if (paymentMethod === 'FPX Online Banking') {
     if (grandTotal <= 0) {
       alert('Your cart total is invalid.');
       return;
@@ -248,25 +248,53 @@ async function submitOrder(e) {
 
     const customerName = document.getElementById('custName').value.trim();
     const customerEmail = document.getElementById('custEmail').value.trim();
-
-    document.getElementById('tp_order_id').value = 'CC' + Date.now();
-    document.getElementById('tp_name').value = customerName || 'Customer';
-    document.getElementById('tp_email').value = customerEmail || 'customer@example.com';
-    document.getElementById('tp_amount').value = grandTotal.toFixed(2);
-
+    const deliveryAddress = document.getElementById('custAddress').value.trim();
     const btn = document.getElementById('paySubmitBtn');
-    btn.disabled = true;
-    btn.textContent = 'Redirecting to ToyyibPay...';
 
-    cart = [];
-    localStorage.removeItem('cc_cart');
-    renderCart();
-    document.getElementById('toyyibPayForm').submit();
-    return;
-      
-    document.getElementById('toyyibPayForm').submit();
-    return; // Stops the rest of submitOrder so it redirects
-  } else if (paymentMethod === 'Credit / Debit Card') {
+    btn.disabled = true;
+    btn.textContent = 'Saving Order & Redirecting...';
+
+    try {
+      // 1. Save order to database FIRST
+      const res = await fetch('api.php?action=checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customer_name: customerName || 'Customer',
+          customer_email: customerEmail || 'customer@example.com',
+          delivery_address: deliveryAddress,
+          payment_method: 'FPX Online Banking',
+          items: selected,
+          total_amount: grandTotal
+        })
+      });
+      const data = await res.json();
+
+      if (!data.success) {
+        alert(data.message || 'Could not save order. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'Confirm & Pay Now →';
+        return;
+      }
+
+      // 2. Now pass the saved order_id to ToyyibPay
+      document.getElementById('tp_order_id').value = 'CC-' + String(data.order_id).padStart(4, '0');
+      document.getElementById('tp_name').value = customerName || 'Customer';
+      document.getElementById('tp_email').value = customerEmail || 'customer@example.com';
+      document.getElementById('tp_amount').value = grandTotal.toFixed(2);
+
+      cart = cart.filter(i => !i.selected);
+      saveCart();
+      document.getElementById('toyyibPayForm').submit();
+      return;
+    } catch (err) {
+      alert('Something went wrong while processing your order. Please try again.');
+      btn.disabled = false;
+      btn.textContent = 'Confirm & Pay Now →';
+      return;
+    }
+  }
+  else if (paymentMethod === 'Credit / Debit Card') {
     const cardNum = document.getElementById('cardNumber').value.trim();
     if (cardNum.length < 12) {
       alert('Please enter a valid 16-digit card number.');
