@@ -24,6 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mail->Password   = 'slpz dnrx knkw nrnc'; // 16-character App Password, NOT your normal password
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port       = 587;
+            $mail->Timeout = 10;
 
             $mail->setFrom('cookiescrumbs.hq@gmail.com', 'Cookies & Crumbs Website');
             $mail->addAddress('cookiescrumbs.hq@gmail.com'); // Where you want to receive it
@@ -166,6 +167,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php if ($messageSent): ?>
           <div class="mb-6 p-4 rounded-2xl bg-green-50 border border-green-200 text-green-800 text-sm">
             <strong>Thank you, <?= htmlspecialchars($name) ?>!</strong> Your message has been received. We will reply to <strong><?= htmlspecialchars($email) ?></strong> soon.
+          </div>
+        <?php endif; ?>
+
+        <?php if (!empty($errorMessage)): ?>
+          <div class="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm">
+            <?= htmlspecialchars($errorMessage) ?>
           </div>
         <?php endif; ?>
 
