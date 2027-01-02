@@ -2,6 +2,11 @@
 // create_bill.php
 session_start();
 
+if (empty($_SESSION['user_name'])) {
+    header('Location: index.php?error=login_required');
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.php');
     exit;
