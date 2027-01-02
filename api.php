@@ -76,7 +76,6 @@ if ($action === 'checkout') {
         echo json_encode(['success' => false, 'message' => 'DB Error: ' . $stmt->error]);
         exit;
     }
-    $stmt->execute();
     $order_id = $stmt->insert_id;
 
     $itemStmt = $conn->prepare("INSERT INTO order_items (order_id, cookie_id, cookie_name, quantity, price_each) VALUES (?, ?, ?, ?, ?)");
