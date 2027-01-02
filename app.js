@@ -229,9 +229,27 @@ async function submitOrder(e) {
   const grandTotal = finalTotal + deliveryFee;
 
   let paymentMethod = document.getElementById('paymentMethod').value;
+
   if (paymentMethod === 'FPX Online Banking') {
-    const bank = document.getElementById('fpxBank').value;
-    paymentMethod = `FPX (${bank})`;
+    if (grandTotal <= 0) {
+      alert('Your cart total is invalid.');
+      return;
+    }
+
+    const customerName = document.getElementById('custName').value.trim();
+    const customerEmail = document.getElementById('custEmail').value.trim();
+
+    document.getElementById('tp_order_id').value = 'CC' + Date.now();
+    document.getElementById('tp_name').value = customerName || 'Customer';
+    document.getElementById('tp_email').value = customerEmail || 'customer@example.com';
+    document.getElementById('tp_amount').value = grandTotal.toFixed(2);
+
+    const btn = document.getElementById('paySubmitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Redirecting to ToyyibPay...';
+
+    document.getElementById('toyyibPayForm').submit();
+    return; // Stops the rest of submitOrder so it redirects
   } else if (paymentMethod === 'Credit / Debit Card') {
     const cardNum = document.getElementById('cardNumber').value.trim();
     if (cardNum.length < 12) {
