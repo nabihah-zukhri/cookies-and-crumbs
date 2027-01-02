@@ -1,4 +1,6 @@
 <?php
+date_default_timezone_set('Asia/Kuala_Lumpur');
+
 session_start();
 header('Content-Type: application/json');
 require_once 'db_connect.php';
@@ -66,8 +68,10 @@ if ($action === 'checkout') {
         exit;
     }
 
-    $stmt = $conn->prepare("INSERT INTO orders (customer_name, customer_email, delivery_address, total_amount, payment_method) VALUES (?, ?, ?, ?, ?)");
-    $stmt->bind_param("sssds", $name, $email, $address, $total, $payment);
+    $order_date = date('Y-m-d H:i:s');
+
+    $stmt = $conn->prepare("INSERT INTO orders (customer_name, customer_email, delivery_address, total_amount, payment_method, order_date) VALUES (?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("sssdss", $name, $email, $address, $total, $payment, $order_date);
     $stmt->execute();
     $order_id = $stmt->insert_id;
 
