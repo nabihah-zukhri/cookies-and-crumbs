@@ -1,15 +1,43 @@
 <?php
-// contact.php
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
+// Point directly to your existing PHPMailer-master folder
+require __DIR__ . '/PHPMailer-master/src/Exception.php';
+require __DIR__ . '/PHPMailer-master/src/PHPMailer.php';
+require __DIR__ . '/PHPMailer-master/src/SMTP.php';
+
 $messageSent = false;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
-    $subject = trim($_POST['subject'] ?? '');
+    $subject = trim($_POST['subject'] ?? 'New Contact Form Message');
     $message = trim($_POST['message'] ?? '');
 
     if ($name !== '' && $email !== '' && $message !== '') {
-        // Prototype confirmation (you can hook this up to PHPMailer or MySQL later)
-        $messageSent = true;
+        $mail = new PHPMailer(true);
+        try {
+            $mail->isSMTP();
+            $mail->Host       = 'smtp.gmail.com';
+            $mail->SMTPAuth   = true;
+            $mail->Username   = 'cookiescrumbs.hq@gmail.com';
+            $mail->Password   = 'slpz dnrx knkw nrnc'; // 16-character App Password, NOT your normal password
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->Port       = 587;
+
+            $mail->setFrom('cookiescrumbs.hq@gmail.com', 'Cookies & Crumbs Website');
+            $mail->addAddress('cookiescrumbs.hq@gmail.com'); // Where you want to receive it
+            $mail->addReplyTo($email, $name); // Lets you hit "Reply" straight to the customer
+
+            $mail->isHTML(false);
+            $mail->Subject = "Website Inquiry: $subject";
+            $mail->Body    = "Name: $name\nEmail: $email\n\nMessage:\n$message";
+
+            $mail->send();
+            $messageSent = true;
+        } catch (Exception $e) {
+            $errorMessage = "Message could not be sent. Error: {$mail->ErrorInfo}";
+        }
     }
 }
 ?>
